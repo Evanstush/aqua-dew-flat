@@ -16,15 +16,15 @@
 <style>
 /* Layout: one calm column system. Water-blue brand, navy text, a single bright accent per action. */
 :root{
---bg:#f3f9fd;--surface:#ffffff;--ink:#0b2540;--muted:#48637c;--brand:#0a7fd4;--brand-2:#075fa3;--on-brand:#ffffff;
---soft:#e2f0fa;--line:#d2e4f1;--navy:#06284a;--on-navy:#e9f4ff;--wa:#25d366;--on-wa:#05361a;--ring:#ffb703;
+--bg:#d9ecf9;--surface:#e8f4fc;--ink:#0b2540;--muted:#3f5d78;--brand:#0a7fd4;--brand-2:#075fa3;--on-brand:#ffffff;
+--soft:#c9e2f4;--line:#b3d3ea;--navy:#06284a;--on-navy:#e9f4ff;--wa:#25d366;--on-wa:#05361a;--ring:#ffb703;
 --sh:0 1px 2px rgba(6,40,74,.06),0 10px 28px rgba(6,40,74,.08);
 --f:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07182a;--surface:#0e2840;--ink:#e8f4ff;--muted:#9db9d0;--brand:#3aa9f5;--brand-2:#7cc8ff;--on-brand:#04223d;--soft:#12385a;--line:#1e4668;--navy:#041424;--on-navy:#d9ecfb;--sh:0 1px 2px rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.3);color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#07182a;--surface:#0e2840;--ink:#e8f4ff;--muted:#9db9d0;--brand:#3aa9f5;--brand-2:#7cc8ff;--on-brand:#04223d;--soft:#12385a;--line:#1e4668;--navy:#041424;--on-navy:#d9ecfb;--sh:0 1px 2px rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.3);color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f);-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--bg) linear-gradient(180deg,var(--bg),var(--surface) 40%,var(--bg));color:var(--ink);font:400 16px/1.6 var(--f);-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--surface)}
 img,video{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
@@ -55,11 +55,12 @@ p{margin:0}
 /* top strip + header */
 .strip{background:var(--navy);color:var(--on-navy);font-size:14px}
 .strip .wrap{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;padding-block:8px}
-.strip a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.strip a{font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.wal{color:var(--brand-2)}.strip .wal{color:#6ee7a0}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--surface);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.02em;color:var(--brand-2)}
-.brand img{height:38px;width:auto;border-radius:8px;background:#fff;padding:2px}
+.brand img{height:42px;width:auto}
 .brand small{display:block;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:2px}
 nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
 nav a{font-weight:600;font-size:15px;color:var(--muted);padding:8px 0;border-bottom:2px solid transparent}
@@ -79,6 +80,9 @@ nav a:hover{color:var(--ink);border-color:var(--brand)}
 .hero .tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:8px 14px;border-radius:30px;margin-bottom:20px;backdrop-filter:blur(6px)}
 .hero h1{text-shadow:0 2px 24px rgba(0,25,70,.5);max-width:12ch}
 .hero p.sub{font-size:clamp(17px,2.3vw,21px);max-width:44ch;margin:20px 0 28px;text-shadow:0 1px 12px rgba(0,25,70,.55)}
+.quad{display:grid;grid-template-columns:repeat(2,max-content);gap:12px}
+.cta .quad{justify-content:center}
+.ql{display:block;text-align:left;line-height:1.2}.ql small{display:block;font-size:.86em;font-weight:700;opacity:.9}
 .chips{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-weight:600;font-size:15px}
 .chips span{display:inline-flex;align-items:center;gap:8px}.chips .ic{color:#8fdcff}
 /* benefits */
@@ -91,14 +95,30 @@ nav a:hover{color:var(--ink);border-color:var(--brand)}
 .card p{color:var(--muted);font-size:15px;margin-top:6px}
 /* products */
 .prods{grid-template-columns:repeat(3,1fr)}
-.prod{display:flex;flex-direction:column;padding:16px;gap:14px}
-.pimg{position:relative;aspect-ratio:4/3;border-radius:12px;background:linear-gradient(180deg,var(--soft),var(--bg));overflow:hidden}
-.pimg img{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;padding:12px}
+.prod{display:flex;flex-direction:column;padding:16px;gap:10px;background:transparent;border-color:transparent;box-shadow:none}
+.pimg{position:relative;aspect-ratio:1/1.12;background:radial-gradient(ellipse 70% 55% at 50% 50%,color-mix(in srgb,var(--brand) 20%,transparent),transparent 72%)}
+.pimg::after{content:"";position:absolute;left:18%;right:18%;bottom:3%;height:7%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(6,40,74,.38),transparent 70%);filter:blur(3px);z-index:0}
+.pimg img{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;padding:4% 8% 7%;z-index:1;filter:drop-shadow(0 14px 14px rgba(6,40,74,.22));transition:transform .3s}
+.prod:hover .pimg img{transform:translateY(-4px)}
 .pimg.cover img{object-fit:cover;padding:0}
 .prod .meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .prod .meta span{color:var(--muted);font-size:14px}
 .price{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--brand-2)}
 .price small{font-size:14px;font-weight:600;color:var(--muted);margin-left:4px}
+.ptable{margin-top:28px;padding:22px}
+.ptable h3{margin-bottom:14px}
+.tw{overflow-x:auto}
+.ptable table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:300px}
+.ptable th,.ptable td{padding:14px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.ptable thead th{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ptable tbody th{font-weight:700;white-space:nowrap}.ptable th,.ptable td{padding:14px 8px}
+.ptable td{font-weight:800;font-size:18px;color:var(--brand-2)}
+.ptable tr:last-child th,.ptable tr:last-child td{border-bottom:0}
+.ptable .small{margin-top:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--soft);border-radius:12px}
+.seg button{min-height:42px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:600 15px var(--f);cursor:pointer}
+.seg button[aria-checked="true"]{background:var(--brand);color:var(--on-brand)}
+.price small{display:block;margin:2px 0 0}
 .note{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px;color:var(--muted)}
 .steps{grid-template-columns:repeat(3,1fr);counter-reset:s}
 .steps .card{position:relative}
@@ -135,6 +155,24 @@ nav a:hover{color:var(--ink);border-color:var(--brand)}
 .prices li{background:var(--soft);border-radius:30px;padding:8px 16px;font-weight:600;font-size:15px}
 .prices b{color:var(--brand-2)}
 /* events */
+.evorder{margin-top:28px;padding:clamp(18px,3vw,32px);max-width:760px;margin-inline:auto}
+.evorder h3{font-size:24px;margin-bottom:6px}
+.packs{display:grid;gap:12px;margin:18px 0}
+.pack{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.pk b{display:block;font-size:18px}.pk span{display:block;color:var(--muted);font-size:14px}.pk em{font-style:normal;font-weight:700;color:var(--brand-2);font-size:15px}
+.qty input{width:64px;min-height:40px;text-align:center;font-weight:800;padding:0 4px;-moz-appearance:textfield}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
+.sum>div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.sum dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sum dd{margin:0;font-size:20px;font-weight:800;color:var(--ink)}
+.sum .tt{grid-column:1/-1;background:var(--brand);color:var(--on-brand);display:flex;justify-content:space-between;align-items:center}
+.sum .tt dt,.sum .tt dd{color:var(--on-brand)}.sum .tt dd{font-size:26px}
+.evf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.evf label{display:grid;gap:6px;font-weight:600;font-size:15px;min-width:0}
+.evf .wide{grid-column:1/-1}
+@media (max-width:520px){.evf{grid-template-columns:1fr}}
+.btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
 .evg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
 .evg .card{padding:20px}
 /* calculator */
@@ -177,7 +215,7 @@ footer{background:var(--navy);color:var(--on-navy);padding-block:48px calc(32px 
 footer h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;color:#8fdcff}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer a:hover{text-decoration:underline}
-.flogo{background:#fff;border-radius:12px;padding:6px;width:170px;margin-bottom:14px}
+.flogo{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-weight:800;font-size:24px;letter-spacing:-.02em;color:#fff}.flogo img{height:48px;width:auto}.flogo small{display:block;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#8fdcff;margin-top:2px}
 .copy{border-top:1px solid rgba(255,255,255,.14);margin-top:32px;padding-top:20px;font-size:14px;opacity:.8}
 /* floating whatsapp */
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;display:inline-flex;align-items:center;gap:8px;background:var(--wa);color:var(--on-wa);font-weight:700;padding:14px 18px;border-radius:30px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
@@ -207,7 +245,7 @@ footer a:hover{text-decoration:underline}
 }
 @media (max-width:520px){
  .bn .grid{grid-template-columns:1fr}
- .hero .row .btn{flex:1 1 100%}
+ .quad{grid-template-columns:1fr 1fr;gap:10px}.quad .btn{padding:0 10px;font-size:14px;gap:8px;min-height:56px;justify-content:flex-start}
  .fab span{display:none}.fab{padding:14px}
  .strip .wrap{justify-content:center;text-align:center}
  .gal{grid-template-columns:1fr}.gal .photo:first-child{grid-row:auto}
@@ -239,16 +277,16 @@ footer a:hover{text-decoration:underline}
 <symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol>
 </defs></svg>
 
-<div class="strip"><div class="wrap"><span>Free and fast delivery. Just one phone call away.</span><span>Call <a href="tel:+254741247717">0741 247 717</a> / <a href="tel:+254727750961">0727 750 961</a></span></div></div>
+<div class="strip"><div class="wrap"><span>Free and fast delivery. Just one phone call away.</span><span>Call or <a class="wal" href="https://wa.me/254741247717" target="_blank" rel="noopener">WhatsApp</a> <a href="tel:+254741247717">0741 247 717</a> / <a class="wal" href="https://wa.me/254727750961" target="_blank" rel="noopener">WhatsApp</a> <a href="tel:+254727750961">0727 750 961</a></span></div></div>
 
 <header>
  <div class="wrap bar">
-  <a href="#home" class="brand" aria-label="Aqua Dew Water Point, home"><img src="drop.webp" width="26" height="38" alt=""><span>Aqua Dew<small>Water Point</small></span></a>
+  <a href="#home" class="brand" aria-label="Aqua Dew Water Point, home"><img src="drop.webp" width="94" height="142" alt=""><span>Aqua Dew<small>Water Point</small></span></a>
   <nav id="nav" aria-label="Main"><ul>
    <li><a href="#products">Products</a></li><li><a href="#why">Why Aqua Dew</a></li><li><a href="#process">Our process</a></li><li><a href="#visit">Water point</a></li><li><a href="#events">Events</a></li><li><a href="#contact">Contact</a></li>
   </ul></nav>
   <div class="tools">
-   <a class="btn wa sm hide-s" href="https://wa.me/254741247717?text=Hello%20Aqua%20Dew%2C%20I%20would%20like%20to%20order%20water." target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>Order on WhatsApp</a>
+   <a class="btn wa sm hide-s" href="https://wa.me/254741247717?text=Hello%20Aqua%20Dew%2C%20I%20would%20like%20to%20order%20water.%0A%0APlease%20tell%20me%20the%20sizes%20available%2C%20the%20prices%20and%20when%20you%20can%20deliver.%0A%0AMy%20name%3A%20%0AMy%20delivery%20location%3A%20" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>Order on WhatsApp</a>
    <button class="ibtn" id="cartBtn" aria-label="Open your order"><svg class="ic"><use href="#i-cart"/></svg><b id="count">0</b></button>
    <button class="ibtn" id="theme" aria-label="Switch light or dark mode"><svg class="ic"><use href="#i-contrast"/></svg></button>
    <button class="ibtn" id="menu" aria-label="Open menu" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
@@ -265,10 +303,7 @@ footer a:hover{text-decoration:underline}
   <div class="tag"><svg class="ic"><use href="#i-pin"/></svg>Gitimbine Mati Road</div>
   <h1>Purity you can trust.</h1>
   <p class="sub">Purified drinking water for your home, office and events. Free and fast delivery, just one phone call away.</p>
-  <div class="row">
-   <a class="btn wa" href="https://wa.me/254741247717?text=Hello%20Aqua%20Dew%2C%20I%20would%20like%20to%20order%20water." target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>Order on WhatsApp</a>
-   <a class="btn white" href="tel:+254741247717"><svg class="ic"><use href="#i-phone"/></svg>Call 0741 247 717</a>
-  </div>
+  <div class="quad"><a class="btn wa" href="https://wa.me/254741247717?text=Hello%20Aqua%20Dew%2C%20I%20would%20like%20to%20order%20water.%0A%0APlease%20tell%20me%20the%20sizes%20available%2C%20the%20prices%20and%20when%20you%20can%20deliver.%0A%0AMy%20name%3A%20%0AMy%20delivery%20location%3A%20" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg><span class="ql">WhatsApp<small>0741 247 717</small></span></a><a class="btn wa" href="https://wa.me/254727750961?text=Hello%20Aqua%20Dew%2C%20I%20would%20like%20to%20order%20water.%0A%0APlease%20tell%20me%20the%20sizes%20available%2C%20the%20prices%20and%20when%20you%20can%20deliver.%0A%0AMy%20name%3A%20%0AMy%20delivery%20location%3A%20" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg><span class="ql">WhatsApp<small>0727 750 961</small></span></a><a class="btn white" href="tel:+254741247717"><svg class="ic"><use href="#i-phone"/></svg><span class="ql">Call<small>0741 247 717</small></span></a><a class="btn white" href="tel:+254727750961"><svg class="ic"><use href="#i-phone"/></svg><span class="ql">Call<small>0727 750 961</small></span></a></div>
   <div class="chips"><span><svg class="ic"><use href="#i-drop"/></svg>100% purified water</span><span><svg class="ic"><use href="#i-truck"/></svg>Free delivery</span><span><svg class="ic"><use href="#i-refresh"/></svg>Refill. Refresh. Repeat.</span></div>
  </div>
 </section>
@@ -284,9 +319,20 @@ footer a:hover{text-decoration:underline}
  <div class="wrap">
   <div class="head"><div class="eyebrow">Our water</div><h2>Choose your bottle size</h2><p class="lead">Three sizes for every need. Prices are in Kenya shillings and delivery is free.</p></div>
   <div class="grid prods">
-   <article class="card prod lift"><div class="pimg"><img src="bottle-5.webp" width="355" height="820" alt="Aqua Dew 5 litre water bottle" loading="lazy" decoding="async"></div><div class="meta"><h3>5 Litre</h3><span>Free delivery</span></div><div class="price">KES 50</div><button class="btn block add" data-i="0"><svg class="ic"><use href="#i-cart"/></svg>Add to order</button></article>
-   <article class="card prod lift"><div class="pimg cover"><img src="bottle-10.webp" width="640" height="630" alt="Aqua Dew 10 litre bottle on a water dispenser" loading="lazy" decoding="async"></div><div class="meta"><h3>10 Litre</h3><span>Free delivery</span></div><div class="price">KES 100</div><button class="btn block add" data-i="1"><svg class="ic"><use href="#i-cart"/></svg>Add to order</button></article>
-   <article class="card prod lift"><div class="pimg"><img src="bottle-20.webp" width="414" height="820" alt="Aqua Dew 20 litre water bottle" loading="lazy" decoding="async"></div><div class="meta"><h3>20 Litre</h3><span>Free delivery</span></div><div class="price">KES 200</div><button class="btn block add" data-i="2"><svg class="ic"><use href="#i-cart"/></svg>Add to order</button></article>
+   <article class="card prod"><div class="pimg"><img src="bottle-5.webp" width="355" height="820" alt="Aqua Dew 5 litre water bottle" loading="lazy" decoding="async"></div><div class="meta"><h3>5 Litre</h3><span>Free delivery</span></div><div class="seg" role="radiogroup" aria-label="Refill or new bottle"><button type="button" role="radio" aria-checked="true" data-m="0">Refill</button><button type="button" role="radio" aria-checked="false" data-m="1">New bottle</button></div><div class="price" data-p>KES 50<small>refill your bottle</small></div><button class="btn block add" data-i="0"><svg class="ic"><use href="#i-cart"/></svg>Add to order</button></article>
+   <article class="card prod"><div class="pimg"><img src="bottle-10.webp" width="477" height="950" alt="Aqua Dew 10 litre water bottle with label" loading="lazy" decoding="async"></div><div class="meta"><h3>10 Litre</h3><span>Free delivery</span></div><div class="seg" role="radiogroup" aria-label="Refill or new bottle"><button type="button" role="radio" aria-checked="true" data-m="0">Refill</button><button type="button" role="radio" aria-checked="false" data-m="1">New bottle</button></div><div class="price" data-p>KES 100<small>refill your bottle</small></div><button class="btn block add" data-i="1"><svg class="ic"><use href="#i-cart"/></svg>Add to order</button></article>
+   <article class="card prod"><div class="pimg"><img src="bottle-20.webp" width="761" height="1554" alt="Aqua Dew 20 litre water bottle" loading="lazy" decoding="async"></div><div class="meta"><h3>20 Litre</h3><span>Free delivery</span></div><div class="seg" role="radiogroup" aria-label="Refill or new bottle"><button type="button" role="radio" aria-checked="true" data-m="0">Refill</button><button type="button" role="radio" aria-checked="false" data-m="1">New bottle</button></div><div class="price" data-p>KES 200<small>refill your bottle</small></div><button class="btn block add" data-i="2"><svg class="ic"><use href="#i-cart"/></svg>Add to order</button></article>
+  </div>
+  <div class="ptable card" role="region" aria-label="Refill and buying prices">
+   <h3>Refill price and buying price</h3>
+   <div class="tw"><table>
+    <thead><tr><th scope="col">Size</th><th scope="col">Refill price</th><th scope="col">Buying price</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">20 Litre</th><td>KES 200</td><td>KES 400</td></tr>
+     <tr><th scope="row">10 Litre</th><td>KES 100</td><td>KES 200</td></tr>
+     <tr><th scope="row">5 Litre</th><td>KES 50</td><td>KES 100</td></tr>
+    </tbody></table></div>
+   <p class="small">Choose Refill or New bottle on each card and the price changes by itself. Delivery is free.</p>
   </div>
   <div class="note"><span>Need water for an event or a regular supply?</span><a class="btn line sm" href="#events">See event water</a></div>
  </div>
@@ -316,7 +362,7 @@ footer a:hover{text-decoration:underline}
     <li><svg class="ic"><use href="#i-check"/></svg>Great taste, better hydration</li>
     <li><svg class="ic"><use href="#i-check"/></svg>Free and fast delivery</li>
    </ul>
-   <div class="row"><a class="btn wa" href="https://wa.me/254741247717?text=Hello%20Aqua%20Dew%2C%20I%20would%20like%20to%20order%20water." target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>Order on WhatsApp</a><a class="btn line" href="tel:+254741247717"><svg class="ic"><use href="#i-phone"/></svg>Call us</a></div>
+   <div class="row"><a class="btn wa" href="https://wa.me/254741247717?text=Hello%20Aqua%20Dew%2C%20I%20would%20like%20to%20order%20water.%0A%0APlease%20tell%20me%20the%20sizes%20available%2C%20the%20prices%20and%20when%20you%20can%20deliver.%0A%0AMy%20name%3A%20%0AMy%20delivery%20location%3A%20" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>Order on WhatsApp</a><a class="btn line" href="tel:+254741247717"><svg class="ic"><use href="#i-phone"/></svg>Call us</a></div>
   </div>
  </div>
 </section>
@@ -332,7 +378,7 @@ footer a:hover{text-decoration:underline}
     <li><span class="num">2</span><div><b>Granular carbon filter</b><span>Improves taste and smell</span></div></li>
     <li><span class="num">3</span><div><b>Carbon block filter</b><span>A final polish for clear, fresh water</span></div></li>
    </ol>
-   <a class="btn line" href="https://wa.me/254741247717?text=Hello%20Aqua%20Dew%2C%20I%20have%20a%20question%20about%20your%20water%20filters." target="_blank" rel="noopener">Ask us about our filters</a>
+   <a class="btn line" href="https://wa.me/254741247717?text=Hello%20Aqua%20Dew%2C%20I%20have%20a%20question%20about%20your%20water%20filters.%0A%0AMy%20question%3A%20" target="_blank" rel="noopener">Ask us about our filters</a>
   </div>
  </div>
 </section>
@@ -347,18 +393,18 @@ footer a:hover{text-decoration:underline}
    <div class="eyebrow">Visit us</div><h2>Our water point</h2>
    <p class="lead">Pure water, healthy life. We refill fresh drinking water and offer home and office deliveries.</p>
    <div class="info">
-    <div><span class="badge"><svg class="ic"><use href="#i-pin"/></svg></span><p><b>Gitimbine Mati Road</b><span>Bring your empty bottle and we refill it.</span></p></div>
-    <div><span class="badge"><svg class="ic"><use href="#i-phone"/></svg></span><p><b>0741 247 717 / 0727 750 961</b><span>Call or WhatsApp. Just one phone call away.</span></p></div>
+    <div><span class="badge"><svg class="ic"><use href="#i-pin"/></svg></span><p><b>Gitimbine Mati Road</b><span>70 metres from Rubis Petrol station. Bring your empty bottle and we refill it.</span></p></div>
+    <div><span class="badge"><svg class="ic"><use href="#i-phone"/></svg></span><p><b>0741 247 717 / 0727 750 961</b><span>Call or WhatsApp on either number. <a class="wal" href="https://wa.me/254741247717" target="_blank" rel="noopener">WhatsApp 0741</a> &middot; <a class="wal" href="https://wa.me/254727750961" target="_blank" rel="noopener">WhatsApp 0727</a></span></p></div>
    </div>
    <ul class="prices"><li><b>5 L</b> KES 50</li><li><b>10 L</b> KES 100</li><li><b>20 L</b> KES 200</li></ul>
-   <div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gitimbine+Mati+Road" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Get directions</a><a class="btn wa" href="https://wa.me/254741247717?text=Hello%20Aqua%20Dew%2C%20I%20would%20like%20to%20refill%20my%20bottle." target="_blank" rel="noopener">Ask about refills</a></div>
+   <div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gitimbine+Mati+Road" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Get directions</a><a class="btn wa" href="https://wa.me/254741247717?text=Hello%20Aqua%20Dew%2C%20I%20would%20like%20to%20refill%20my%20bottle.%0A%0ABottle%20size%3A%20%0AMy%20name%3A%20%0AMy%20location%3A%20" target="_blank" rel="noopener">Ask about refills</a></div>
   </div>
  </div>
 </section>
 
 <section class="sec alt cv" id="events">
  <div class="wrap">
-  <div class="head"><div class="eyebrow">Events</div><h2>Water for every occasion</h2><p class="lead">Aqua Dew is the brand water for your big days. Call us with your date and how much you need, and we deliver free.</p></div>
+  <div class="head"><div class="eyebrow">Events</div><h2>Water for every occasion</h2><p class="lead">Aqua Dew is the brand water for your big days. Choose your packets below, or call us with your date and how much you need. Delivery is free.</p></div>
   <div class="evg">
    <div class="card"><div class="badge"><svg class="ic"><use href="#i-heart"/></svg></div><h3>Weddings</h3><p>Clean, fresh water for you and your guests.</p></div>
    <div class="card"><div class="badge"><svg class="ic"><use href="#i-leaf"/></svg></div><h3>Funerals</h3><p>A dependable supply when you need it most.</p></div>
@@ -366,7 +412,29 @@ footer a:hover{text-decoration:underline}
    <div class="card"><div class="badge"><svg class="ic"><use href="#i-spark"/></svg></div><h3>Parties</h3><p>Enough for every guest, delivered on time.</p></div>
    <div class="card"><div class="badge"><svg class="ic"><use href="#i-cal"/></svg></div><h3>Any other event</h3><p>Tell us what you need and we will deliver.</p></div>
   </div>
-  <div class="row" style="margin-top:28px"><a class="btn" href="tel:+254741247717"><svg class="ic"><use href="#i-phone"/></svg>Call to book</a><a class="btn wa" href="https://wa.me/254741247717?text=Hello%20Aqua%20Dew%2C%20I%20need%20water%20for%20an%20event." target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>WhatsApp us</a></div>
+  <div class="card evorder" id="evorder">
+   <h3>Order water for your event</h3>
+   <p class="small">Pick how many packets you need. The price adds up by itself and your WhatsApp message is written for you.</p>
+   <div class="packs">
+    <div class="pack"><div class="pk"><b>500 ml packet</b><span>24 bottles of 500 ml</span><em>KES 450 a packet</em></div>
+     <div class="qty"><button type="button" data-p="0" data-d="-1" aria-label="One packet less of 500 ml">&minus;</button><input id="pk0" type="number" inputmode="numeric" min="0" max="999" value="0" aria-label="Number of 500 ml packets"><button type="button" data-p="0" data-d="1" aria-label="One packet more of 500 ml">+</button></div></div>
+    <div class="pack"><div class="pk"><b>1 litre packet</b><span>12 bottles of 1 litre</span><em>KES 450 a packet</em></div>
+     <div class="qty"><button type="button" data-p="1" data-d="-1" aria-label="One packet less of 1 litre">&minus;</button><input id="pk1" type="number" inputmode="numeric" min="0" max="999" value="0" aria-label="Number of 1 litre packets"><button type="button" data-p="1" data-d="1" aria-label="One packet more of 1 litre">+</button></div></div>
+   </div>
+   <dl class="sum"><div><dt>Packets</dt><dd id="evp">0</dd></div><div><dt>Bottles</dt><dd id="evb">0</dd></div><div><dt>Water</dt><dd id="evl">0 L</dd></div><div class="tt"><dt>Total price</dt><dd id="evt">KES 0</dd></div></dl>
+   <div class="evf">
+    <label for="evtype">Type of event<select id="evtype"><option>Wedding</option><option>Funeral</option><option>Graduation</option><option>Party</option><option>Other event</option></select></label>
+    <label for="evdate">Event date<input id="evdate" type="date"></label>
+    <label for="evloc" class="wide">Delivery place<input id="evloc" placeholder="Venue, area, street or landmark"></label>
+    <label for="evname">Your name<input id="evname" autocomplete="name"></label>
+    <label for="evphone">Your phone number<input id="evphone" type="tel" inputmode="tel" autocomplete="tel"></label>
+    <label for="evnote" class="wide">Anything else we should know<textarea id="evnote" placeholder="Delivery time, number of guests, branding"></textarea></label>
+    <label for="evnum" class="wide">Send order to<select id="evnum"><option value="254741247717">0741 247 717</option><option value="254727750961">0727 750 961</option></select></label>
+   </div>
+   <a class="btn wa block" id="evsend" target="_blank" rel="noopener" href="#evorder"><svg class="ic"><use href="#i-chat"/></svg>Send event order on WhatsApp</a>
+   <p class="small" id="evhint" role="status">Choose at least one packet to continue.</p>
+  </div>
+  <div class="row" style="margin-top:28px"><a class="btn" href="tel:+254741247717"><svg class="ic"><use href="#i-phone"/></svg>Call to book</a><a class="btn wa" href="https://wa.me/254741247717?text=Hello%20Aqua%20Dew%2C%20I%20need%20water%20for%20an%20event.%0A%0AEvent%3A%20%0ADate%3A%20%0ADelivery%20place%3A%20%0AHow%20much%20water%20I%20need%3A%20%0AMy%20name%3A%20" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>WhatsApp us</a></div>
  </div>
 </section>
 
@@ -394,7 +462,7 @@ footer a:hover{text-decoration:underline}
  <div class="wrap">
   <h2>Need water today?</h2>
   <p>Call or WhatsApp us. Delivery is free and fast. Refill. Refresh. Repeat.</p>
-  <div class="row"><a class="btn wa" href="https://wa.me/254741247717?text=Hello%20Aqua%20Dew%2C%20I%20would%20like%20to%20order%20water." target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>Order on WhatsApp</a><a class="btn white" href="tel:+254741247717"><svg class="ic"><use href="#i-phone"/></svg>Call 0741 247 717</a></div>
+  <div class="quad"><a class="btn wa" href="https://wa.me/254741247717?text=Hello%20Aqua%20Dew%2C%20I%20would%20like%20to%20order%20water.%0A%0APlease%20tell%20me%20the%20sizes%20available%2C%20the%20prices%20and%20when%20you%20can%20deliver.%0A%0AMy%20name%3A%20%0AMy%20delivery%20location%3A%20" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg><span class="ql">WhatsApp<small>0741 247 717</small></span></a><a class="btn wa" href="https://wa.me/254727750961?text=Hello%20Aqua%20Dew%2C%20I%20would%20like%20to%20order%20water.%0A%0APlease%20tell%20me%20the%20sizes%20available%2C%20the%20prices%20and%20when%20you%20can%20deliver.%0A%0AMy%20name%3A%20%0AMy%20delivery%20location%3A%20" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg><span class="ql">WhatsApp<small>0727 750 961</small></span></a><a class="btn white" href="tel:+254741247717"><svg class="ic"><use href="#i-phone"/></svg><span class="ql">Call<small>0741 247 717</small></span></a><a class="btn white" href="tel:+254727750961"><svg class="ic"><use href="#i-phone"/></svg><span class="ql">Call<small>0727 750 961</small></span></a></div>
  </div>
 </section>
 
@@ -417,7 +485,7 @@ footer a:hover{text-decoration:underline}
    <div style="margin-top:22px">
     <div class="num-row"><b>0741 247 717</b><a class="btn sm" href="tel:+254741247717">Call</a><a class="btn wa sm" href="https://wa.me/254741247717" target="_blank" rel="noopener">WhatsApp</a></div>
     <div class="num-row"><b>0727 750 961</b><a class="btn sm" href="tel:+254727750961">Call</a><a class="btn wa sm" href="https://wa.me/254727750961" target="_blank" rel="noopener">WhatsApp</a></div>
-    <div class="num-row"><b style="font-size:17px">Gitimbine Mati Road</b><a class="btn line sm" href="https://www.google.com/maps/search/?api=1&amp;query=Gitimbine+Mati+Road" target="_blank" rel="noopener">Directions</a></div>
+    <div class="num-row"><b style="font-size:17px">Gitimbine Mati Road<span class="small" style="display:block;font-weight:400">70 metres from Rubis Petrol station</span></b><a class="btn line sm" href="https://www.google.com/maps/search/?api=1&amp;query=Gitimbine+Mati+Road" target="_blank" rel="noopener">Directions</a></div>
    </div>
   </div>
   <form id="form" class="card lift" novalidate>
@@ -435,15 +503,15 @@ footer a:hover{text-decoration:underline}
 <footer>
  <div class="wrap">
   <div class="fgrid">
-   <div><img class="flogo" src="logo.webp" width="345" height="225" alt="Aqua Dew Water Point" loading="lazy"><p>Purity you can trust. Purified drinking water, refills and free delivery.</p></div>
+   <div><div class="flogo"><img src="drop.webp" width="94" height="142" alt="" loading="lazy"><span>Aqua Dew<small>Water Point</small></span></div><p>Purity you can trust. Purified drinking water, refills and free delivery.</p></div>
    <div><h3>Explore</h3><ul><li><a href="#products">Products</a></li><li><a href="#why">Why Aqua Dew</a></li><li><a href="#process">Our process</a></li><li><a href="#events">Events</a></li><li><a href="#faq">Questions</a></li></ul></div>
-   <div><h3>Contact</h3><ul><li><a href="tel:+254741247717">0741 247 717</a></li><li><a href="tel:+254727750961">0727 750 961</a></li><li>Gitimbine Mati Road</li><li>Free and fast delivery</li></ul></div>
+   <div><h3>Contact</h3><ul><li><a href="tel:+254741247717">0741 247 717</a> &middot; <a href="https://wa.me/254741247717" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="tel:+254727750961">0727 750 961</a> &middot; <a href="https://wa.me/254727750961" target="_blank" rel="noopener">WhatsApp</a></li><li>Gitimbine Mati Road, 70 m from Rubis Petrol station</li><li>Free and fast delivery</li></ul></div>
   </div>
   <div class="copy">&copy; 2026 Aqua Dew Water Point. All rights reserved.</div>
  </div>
 </footer>
 
-<a class="fab" href="https://wa.me/254741247717?text=Hello%20Aqua%20Dew" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ic"><use href="#i-chat"/></svg><span>WhatsApp</span></a>
+<a class="fab" href="https://wa.me/254741247717?text=Hello%20Aqua%20Dew%2C%20I%20need%20help%20with%20an%20order.%0A%0AMy%20name%3A%20%0AWhat%20I%20need%3A%20" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ic"><use href="#i-chat"/></svg><span>WhatsApp</span></a>
 
 <div id="scrim"></div>
 <aside id="drawer" aria-label="Your order" aria-hidden="true" inert>
@@ -452,6 +520,7 @@ footer a:hover{text-decoration:underline}
  <div class="tot"><span>Total</span><span id="total">KES 0</span></div>
  <p class="small">Delivery is free.</p>
  <label class="small" for="cname" style="display:grid;gap:6px;font-weight:600">Your name<input id="cname" autocomplete="name"></label>
+ <label class="small" for="cphone" style="display:grid;gap:6px;font-weight:600">Your phone number<input id="cphone" type="tel" inputmode="tel" autocomplete="tel"></label>
  <label class="small" for="caddr" style="display:grid;gap:6px;font-weight:600">Delivery location<input id="caddr" placeholder="Area, street or landmark"></label>
  <button class="linkbtn" id="locBtn" type="button">Use my current location</button>
  <p class="small" id="locst" role="status"></p>
@@ -460,27 +529,32 @@ footer a:hover{text-decoration:underline}
  <p class="small">WhatsApp opens with your order ready. Tap Send. You can also share your live location in the chat.</p>
 </aside>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Aqua Dew Water Point","description":"Purified drinking water, refills and free delivery.","telephone":["+254741247717","+254727750961"],"address":{"@type":"PostalAddress","streetAddress":"Gitimbine Mati Road","addressCountry":"KE"},"priceRange":"KES 50 - KES 200"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Aqua Dew Water Point","description":"Purified drinking water, refills and free delivery.","telephone":["+254741247717","+254727750961"],"address":{"@type":"PostalAddress","streetAddress":"Gitimbine Mati Road, 70 m from Rubis Petrol station","addressCountry":"KE"},"priceRange":"KES 50 - KES 200"}</script>
 
 <script>
 (function(){
 var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap';document.head.appendChild(l);
 var $=function(s){return document.querySelector(s)};
-var P=[{n:'5 Litre',p:50},{n:'10 Litre',p:100},{n:'20 Litre',p:200}];
-var cart=[0,0,0],loc='';
+var P=[{n:'5 Litre',p:[50,100]},{n:'10 Litre',p:[100,200]},{n:'20 Litre',p:[200,400]}],LB=['refill','new bottle'];
+var cart=[0,0,0,0,0,0],loc='',mode=[0,0,0];
 function money(n){return 'KES '+n.toLocaleString('en-KE')}
-function totals(){var t=0,q=0;P.forEach(function(x,i){t+=x.p*cart[i];q+=cart[i]});return[t,q]}
-function message(){var L=['Hello Aqua Dew, I would like to order:'];P.forEach(function(x,i){if(cart[i])L.push('- '+cart[i]+' x '+x.n)});
- var t=totals();L.push('Total: '+money(t[0])+' (free delivery)');var n=$('#cname').value.trim(),a=$('#caddr').value.trim();
- if(n)L.push('Name: '+n);if(a)L.push('Delivery location: '+a);if(loc)L.push('Map pin: '+loc);return L.join('\n')}
+function each(f){cart.forEach(function(q,k){f(Math.floor(k/2),k%2,k,q)})}
+function totals(){var t=0,q=0;each(function(i,m,k,n){t+=P[i].p[m]*n;q+=n});return[t,q]}
+function message(){var L=['Hello Aqua Dew, I would like to place an order.','','ORDER'],n=0;
+ each(function(i,m,k,q){if(!q)return;n++;L.push(n+'. '+P[i].n+' ('+LB[m]+'): '+q+' x '+money(P[i].p[m])+' = '+money(P[i].p[m]*q))});
+ var t=totals();L.push('','Total items: '+t[1],'Total to pay: '+money(t[0]),'Delivery: Free','','CUSTOMER');
+ var nm=$('#cname').value.trim(),ph=$('#cphone').value.trim(),a=$('#caddr').value.trim();
+ L.push('Name: '+(nm||'(not given)'),'Phone: '+(ph||'(not given)'),'Delivery location: '+(a||'(not typed, I will share my location here on WhatsApp)'));
+ if(loc)L.push('Map pin: '+loc);
+ L.push('','Please confirm my order and tell me when it will be delivered. Thank you.');return L.join('\n')}
 function render(){var t=totals(),box=$('#items');box.textContent='';
- P.forEach(function(x,i){if(!cart[i])return;var row=document.createElement('div');row.className='line';
-  var d=document.createElement('div');d.textContent=x.n;var s=document.createElement('small');s.textContent=money(x.p)+' each';d.appendChild(s);
+ each(function(i,m,k,n){if(!n)return;var x=P[i],nm=x.n+' ('+LB[m]+')',row=document.createElement('div');row.className='line';
+  var d=document.createElement('div');d.textContent=nm;var s=document.createElement('small');s.textContent=money(x.p[m])+' each';d.appendChild(s);
   var q=document.createElement('div');q.className='qty';
-  var m=document.createElement('button');m.type='button';m.textContent='−';m.setAttribute('aria-label','Remove one '+x.n);m.onclick=function(){cart[i]=Math.max(0,cart[i]-1);render()};
-  var c=document.createElement('span');c.textContent=cart[i];
-  var p=document.createElement('button');p.type='button';p.textContent='+';p.setAttribute('aria-label','Add one '+x.n);p.onclick=function(){cart[i]++;render()};
-  q.appendChild(m);q.appendChild(c);q.appendChild(p);row.appendChild(d);row.appendChild(q);box.appendChild(row)});
+  var mb=document.createElement('button');mb.type='button';mb.textContent='\u2212';mb.setAttribute('aria-label','Remove one '+nm);mb.onclick=function(){cart[k]=Math.max(0,cart[k]-1);render()};
+  var c=document.createElement('span');c.textContent=n;
+  var pb=document.createElement('button');pb.type='button';pb.textContent='+';pb.setAttribute('aria-label','Add one '+nm);pb.onclick=function(){cart[k]++;render()};
+  q.appendChild(mb);q.appendChild(c);q.appendChild(pb);row.appendChild(d);row.appendChild(q);box.appendChild(row)});
  if(!t[1]){var e=document.createElement('p');e.className='small';e.textContent='Your order is empty. Add a bottle to begin.';box.appendChild(e)}
  $('#count').textContent=t[1];$('#total').textContent=money(t[0]);link()}
 function link(){$('#send').href='https://wa.me/'+$('#wanum').value+'?text='+encodeURIComponent(message())}
@@ -488,8 +562,11 @@ var dr=$('#drawer'),sc=$('#scrim');
 function open(o){dr.classList.toggle('on',o);sc.classList.toggle('on',o);dr.setAttribute('aria-hidden',!o);dr.inert=!o;if(o)$('#closeCart').focus();else $('#cartBtn').focus()}
 $('#cartBtn').onclick=function(){open(true)};$('#closeCart').onclick=function(){open(false)};sc.onclick=function(){open(false)};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.contains('on'))open(false)});
-document.querySelectorAll('.add').forEach(function(b){b.onclick=function(){cart[+b.dataset.i]++;render();var o=b.innerHTML;b.textContent='Added';setTimeout(function(){b.innerHTML=o},900)}});
-['#cname','#caddr','#wanum'].forEach(function(s){$(s).addEventListener('input',link);$(s).addEventListener('change',link)});
+document.querySelectorAll('.prod').forEach(function(card){var i=+card.querySelector('.add').dataset.i,pr=card.querySelector('[data-p]'),sg=card.querySelectorAll('.seg button');
+ function show(){pr.firstChild.nodeValue=money(P[i].p[mode[i]]);pr.querySelector('small').textContent=mode[i]?'new bottle with water':'refill your bottle';sg.forEach(function(b){b.setAttribute('aria-checked',+b.dataset.m===mode[i])})}
+ sg.forEach(function(b){b.onclick=function(){mode[i]=+b.dataset.m;show()}});show()});
+document.querySelectorAll('.add').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;cart[i*2+mode[i]]++;render();var o=b.innerHTML;b.textContent='Added';setTimeout(function(){b.innerHTML=o},900)}});
+['#cname','#cphone','#caddr','#wanum'].forEach(function(s){$(s).addEventListener('input',link);$(s).addEventListener('change',link)});
 $('#send').addEventListener('click',function(e){if(!totals()[1]){e.preventDefault();$('#items').textContent='Add at least one bottle first.'}else link()});
 $('#locBtn').onclick=function(){var st=$('#locst');
  if(!navigator.geolocation){st.textContent='Location is not available here. Type your area above, or share your location in WhatsApp.';return}
@@ -502,10 +579,28 @@ $('#theme').onclick=function(){var r=document.documentElement,d=r.getAttribute('
 var kg=$('#kg'),act=$('#act');
 function calc(){var L=kg.value*act.value;$('#kgv').textContent=kg.value;$('#lit').textContent=L.toFixed(1);$('#tip').textContent='A 20 L bottle lasts one person about '+Math.round(20/L)+' days at this rate.';$('#fill').style.height=Math.min(100,L/5*100)+'%'}
 kg.oninput=calc;act.onchange=calc;calc();
-$('#addbig').onclick=function(){cart[2]++;render();open(true)};
+$('#addbig').onclick=function(){cart[4]++;render();open(true)};
 $('#form').onsubmit=function(e){e.preventDefault();var n=$('#fn').value.trim();if(!n){$('#fn').focus();return}
- var m='Hello Aqua Dew, my name is '+n+'. I need: '+$('#ft').value+'.'+($('#fm').value.trim()?' '+$('#fm').value.trim():'')+($('#fp').value.trim()?' My number: '+$('#fp').value.trim():'');
+ var ph=$('#fp').value.trim(),msg=$('#fm').value.trim();
+ var m=['Hello Aqua Dew, I would like to contact you.','','REQUEST','I need: '+$('#ft').value,'','CUSTOMER','Name: '+n,'Phone: '+(ph||'(not given, please reply here on WhatsApp)'),'','MESSAGE',msg||'(no extra details)','','Please reply when you are available. Thank you.'].join('\n');
  var ok=$('#ok');ok.textContent='';ok.hidden=false;var a=document.createElement('a');a.className='btn wa block';a.target='_blank';a.rel='noopener';a.href='https://wa.me/254741247717?text='+encodeURIComponent(m);a.textContent='Send on WhatsApp';ok.appendChild(a)};
+var EV=[{n:'500 ml packet',b:24,l:0.5,p:450},{n:'1 litre packet',b:12,l:1,p:450}];
+function evq(k){var v=parseInt($('#pk'+k).value,10);return isNaN(v)||v<0?0:Math.min(v,999)}
+function evcalc(){var pk=0,bt=0,lt=0,tt=0;EV.forEach(function(x,k){var q=evq(k);pk+=q;bt+=q*x.b;lt+=q*x.b*x.l;tt+=q*x.p});
+ $('#evp').textContent=pk;$('#evb').textContent=bt.toLocaleString('en-KE');$('#evl').textContent=lt.toLocaleString('en-KE')+' L';$('#evt').textContent=money(tt);
+ var lines=['Hello Aqua Dew, I would like to order water for an event.','','EVENT DETAILS'];
+ var d=$('#evdate').value,ds='(not given)';if(d){var dt=new Date(d+'T12:00:00');ds=dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+ var loc2=$('#evloc').value.trim();
+ lines.push('Event: '+$('#evtype').value,'Date: '+ds,'Delivery place: '+(loc2||'(not given, I will share my location here on WhatsApp)'),'','WATER ORDER');
+ var n=0;EV.forEach(function(x,k){var q=evq(k);if(!q)return;n++;lines.push(n+'. '+x.n+' ('+x.b+' bottles): '+q+' packet'+(q>1?'s':'')+' x '+money(x.p)+' = '+money(q*x.p)+' ('+(q*x.b)+' bottles)')});
+ lines.push('','Total packets: '+pk,'Total bottles: '+bt,'Total water: '+lt+' litres','Total to pay: '+money(tt),'Delivery: Free','','CUSTOMER');
+ var nm=$('#evname').value.trim(),ph=$('#evphone').value.trim(),nt=$('#evnote').value.trim();
+ lines.push('Name: '+(nm||'(not given)'),'Phone: '+(ph||'(not given)'),'Notes: '+(nt||'(none)'),'','Please confirm availability, the delivery time and the total. Thank you.');
+ var a=$('#evsend');a.href='https://wa.me/'+$('#evnum').value+'?text='+encodeURIComponent(lines.join('\n'));
+ a.setAttribute('aria-disabled',pk?'false':'true');$('#evhint').textContent=pk?'WhatsApp opens with your full event order ready. Tap Send.':'Choose at least one packet to continue.'}
+document.querySelectorAll('.qty button[data-p]').forEach(function(b){b.onclick=function(){var k=+b.dataset.p,v=Math.max(0,Math.min(999,evq(k)+(+b.dataset.d)));$('#pk'+k).value=v;evcalc()}});
+['#pk0','#pk1','#evtype','#evdate','#evloc','#evname','#evphone','#evnote','#evnum'].forEach(function(q){$(q).addEventListener('input',evcalc);$(q).addEventListener('change',evcalc)});
+evcalc();
 render();
 })();
 </script>
